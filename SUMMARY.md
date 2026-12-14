@@ -7,6 +7,26 @@ Source: BLM MLRS public ArcGIS REST service (`Land_Use_Authorizations/Rights_of_
 
 Combined: 137 raw hits, manually reviewed down to 36 confirmed + 3 flagged-ambiguous cases. Full raw list: `candidates_raw.csv`. Filtered list: `data_center_row_cases.csv`.
 
+## Refresh, 2026-12-08
+
+Re-ran both search passes (same topic-keyword list and full §7 developer/watch list as 2026-12-01; 299 merged raw hits this time, because the developer pass also matched `CSE_NAME` as well as `CUST_NM_SEC`, which pulled in more of the already-known `TRACT`/`FLEET` noise) and re-queried all 42 tracked case numbers directly; all 42 still exist. Net result: **0 new cases, 0 status changes, 0 acreage changes, 0 date changes, 0 renames, 0 removals, 1 interest-percentage change.** This refresh builds on the uncommitted 2026-12-01 working state.
+
+**Interest-percentage drift:** `UTUT106801248` (Project Beehive Small Modular Reactor/Data Center, Valar Atomics, Price FO, still Pending) — `PCT_INT_SEC` **0.0 → 100.0**. This is a bookkeeping field only; no change to name, status, acreage or date.
+
+**Noise reviewed, rejected:** 1 raw hit not already in `candidates_raw.csv`, `AKAK106093003` (BLM's own Campbell Tract facility complex in Anchorage, AK, Authorized 2017, 640.13 ac), which is part of the already-documented Campbell Tract false-positive family. Logged in `candidates_raw.csv`. No new developer names surfaced.
+
+Geometry pipeline re-run end to end with no errors: **35/42 mapped (unchanged)**, same 7 unmapped (1 with an estimated location, Project Beehive; `estimated_locations.json` still applies, since that case still has no BLM geometry). The GeoJSON came out byte-identical; the CSV changed only in Project Beehive's interest percentage.
+
+Status breakdown: unchanged, 29 Pending, 9 Closed, 3 Authorized, 1 Interim (42 total).
+
+## Refresh, 2026-12-01
+
+Re-ran both search passes (same lists as 2026-11-24, including the full §7 watch list; 246 merged raw hits, all already logged in `candidates_raw.csv`) and re-queried all 42 tracked case numbers directly; all 42 still exist. Net result: **0 new cases, 0 status changes, 0 acreage changes, 0 date changes, 0 renames, 0 removals.** Every compared field (name, applicant, interest, disposition, date, action, commodity, product, field office, acres, width, length) matches the 2026-11-24 working state. The BLM Closed layer was slow (repeated 120 s read timeouts on the `COPIA` query) but completed on retry.
+
+Geometry pipeline re-run end to end with no errors: **35/42 mapped (unchanged)**, same 7 unmapped (1 with an estimated location, Project Beehive; `estimated_locations.json` still applies, since that case still has no BLM geometry). The CSV and GeoJSON came out byte-identical; only the map's "last updated" date changed.
+
+Status breakdown: unchanged, 29 Pending, 9 Closed, 3 Authorized, 1 Interim (42 total).
+
 ## Refresh, 2026-11-24
 
 Re-ran both search passes (same lists as 2026-11-17, including the full §7 watch list; 246 merged raw hits, all already logged in `candidates_raw.csv`) and re-queried all 42 tracked case numbers directly; all 42 still exist. Net result: **0 new cases, 0 status changes, 0 acreage changes, 0 date changes, 1 rename, 0 removals.** This refresh builds on the uncommitted 2026-11-17 working state.
