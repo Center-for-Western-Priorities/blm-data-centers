@@ -7,6 +7,16 @@ Source: BLM MLRS public ArcGIS REST service (`Land_Use_Authorizations/Rights_of_
 
 Combined: 137 raw hits, manually reviewed down to 36 confirmed + 3 flagged-ambiguous cases. Full raw list: `candidates_raw.csv`. Filtered list: `data_center_row_cases.csv`.
 
+## Refresh, 2026-12-15
+
+Re-ran both search passes (same topic-keyword list and full §7 developer/watch list as 2026-12-08; 299 merged raw hits, all already logged in `candidates_raw.csv`) and re-queried all 42 tracked case numbers directly; all 42 still exist. Net result: **0 new cases, 0 status changes, 0 acreage changes, 0 date changes, 0 renames, 0 interest changes, 0 removals.** Every compared field matches the committed 2026-12-08 state.
+
+**Pipeline oddity: BLM `Case_Lands` outage.** The geometry pipeline ran end to end with no script errors, but the `Case_Lands` service (used by `add_legal_land_desc.py`) was degraded the whole run. It returned intermittent HTTP 500s ("Gateway…", "Service not started"), empty or non-JSON bodies, and dropped connections, then went fully down. `add_legal_land_desc.py` treats an error response as "no records", so successive runs silently blanked the legal land description for a different set of 2–3 cases each time (e.g. `NVNV106392468`, `NVNV105864035`, then `AZAZ106760525`, `AZAZ106782092`, `AZAZ106760507`). A direct re-query confirmed those Case_Lands records still exist. Because the only CSV differences were these outage artifacts, `data_center_row_cases.csv` was restored to its committed state. **Fixed 2026-12-17:** `add_legal_land_desc.py` now treats error bodies, non-JSON responses and dropped connections as failures. After retries, a failed case keeps its previous legal land description and last-known Case_Lands geometry (from `data_center_row_cases.csv.bak`). After 3 failures in a row the script stops querying, and it lists every kept case in a WARNING. Tests are in `tests/test_case_lands_failures.py`. Case_Lands was still down on 2026-12-17; a live run kept all 42 cases unchanged.
+
+**Mapped count: 35/42 (unchanged)**, same 7 unmapped (1 with an estimated location, Project Beehive). `estimated_locations.json` still applies, since that case still has no BLM geometry. The GeoJSON came out byte-identical; only the map's "last updated" date changed.
+
+Status breakdown: unchanged, 29 Pending, 9 Closed, 3 Authorized, 1 Interim (42 total).
+
 ## Refresh, 2026-12-08
 
 Re-ran both search passes (same topic-keyword list and full §7 developer/watch list as 2026-12-01; 299 merged raw hits this time, because the developer pass also matched `CSE_NAME` as well as `CUST_NM_SEC`, which pulled in more of the already-known `TRACT`/`FLEET` noise) and re-queried all 42 tracked case numbers directly; all 42 still exist. Net result: **0 new cases, 0 status changes, 0 acreage changes, 0 date changes, 0 renames, 0 removals, 1 interest-percentage change.** This refresh builds on the uncommitted 2026-12-01 working state.
