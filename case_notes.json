@@ -4,5 +4,17 @@
     "source_name": "Nevada Current",
     "source_url": "https://nevadacurrent.com/2026/10/20/data-center-project-proposed-on-federal-land-gets-sent-back-to-square-one/",
     "source_date": "2026-10-20"
+  },
+  "NMNM106782620": {
+    "note": "This unnamed case is about 16 miles of Transwestern's Green Chile natural gas pipeline, which would supply Project Jupiter, an Oracle AI data center for OpenAI in Doña Ana County. In August, Transwestern said it would reroute a segment New Mexico's State Land Office had refused onto BLM land.",
+    "source_name": "Bloomberg via Energy Connects",
+    "source_url": "https://www.energyconnects.com/news/gas-lng/2026/august/oracle-data-center-s-pipeline-plan-is-rerouted-after-rejections/",
+    "source_date": "2026-08-18"
+  },
+  "NMNM106800849": {
+    "note": "This unnamed case appears to be the temporary construction workspace for the Green Chile gas pipeline to the Project Jupiter data center (case NMNM106782620): BLM's environmental review lists 58.19 acres of temporary work strip plus 2.84 acres of extra workspace, matching this case's 61.03 acres.",
+    "source_name": "BLM NEPA Register",
+    "source_url": "https://eplanning.blm.gov/Project-Home/?id=97AD7851-F93F-F111-88B3-001DD802F839",
+    "source_date": "2026-05-05"
   }
 }

@@ -7,6 +7,27 @@ Source: BLM MLRS public ArcGIS REST service (`Land_Use_Authorizations/Rights_of_
 
 Combined: 137 raw hits, manually reviewed down to 36 confirmed + 3 flagged-ambiguous cases. Full raw list: `candidates_raw.csv`. Filtered list: `data_center_row_cases.csv`.
 
+## Added 2026-12-18: Green Chile pipeline to Project Jupiter (NM)
+
+Two cases added at Aaron's direction, found by checking an outside brief against MLRS. The cases are the BLM grant for Transwestern Pipeline's Green Chile natural gas lateral, which would supply Project Jupiter, the Oracle/OpenAI data center campus in Doña Ana County, NM. They are the dataset's first New Mexico cases. They are tracked as supporting infrastructure, like the Prometheus powerline and water pipeline, and are left out of `DC_APPLICATIONS_BY_STATE.md`.
+
+- **NMNM106782620**: unnamed, Transwestern Pipeline Company LLC, Las Cruces District Office, **Authorized** 2026-05-29 (Land Use Authorization Issued), Oil and Gas Pipelines, 50 ft × 84,480 ft (16.0 mi), 96.99 ac. This matches BLM's description of a 50-foot permanent ROW across about 16 miles of public land.
+- **NMNM106800849**: unnamed, same applicant, office and date, "Other FLPMA" product, 61.03 ac, same lands. Read as the temporary construction workspace: BLM's NEPA Register (DOI-BLM-NM-L000-2026-0023-EA) lists a 58.19-acre temporary strip plus 2.84 acres of additional workspace, which sum to 61.03 ac.
+
+Lands for both cases are T26S–T28S R2E, NMPM, west of the Rio Grande between Las Cruces and Santa Teresa. BLM has geometry for both, so `add_geometry.py` maps them directly (centroid ~31.966, -106.768). Popup notes for both are in `case_notes.json`.
+
+**How the link was made.** MLRS names neither the case nor the data center. The match rests on the applicant, field office, dimensions and acreage matching BLM's May 6, 2026 press release and NEPA page. The press release says the line would "serve a data center on private land in the county"; Bloomberg (via Energy Connects, 2026-08-18) and Pipeline & Gas Journal (2026-07-16) name that data center as Project Jupiter. Neither search pass can find these cases (no name; the applicant is a pipeline company), so they are tracked by case number only, like `WYWY105862062`.
+
+**Dates.** BLM's NEPA page lists the decision as 2026-05-01; the press release (2026-05-06) said the grant had not yet been issued; MLRS records it as issued 2026-05-29, and Case_Lands records it as 2026-05-29 for the workspace and 2026-06-02 for the pipeline parcels.
+
+**Reroute not yet in MLRS.** Transwestern told FERC on 2026-08-17 it would move a ~0.6-mile segment, twice refused by New Mexico's State Land Office, onto BLM land. As of today MLRS shows no new or amended Transwestern case at Las Cruces, and every Case_Lands parcel for the two cases dates from May 29 or June 2. Re-check each refresh with `UPPER(CUST_NM_SEC) LIKE '%TRANSWESTERN%'` limited to the Las Cruces District Office (the unfiltered name also matches many unrelated Carlsbad and Roswell Permian facility cases).
+
+**Not added; worth watching.** No MLRS case is named Green Chile, Red Chile or Jupiter, and no BLM case exists for the Project Jupiter campus itself. A brief also mentions a parallel "Red Chile Lateral" (FERC PF26-9). One Pending Transwestern case, `NMNM106866523` "Springerville" (NM State Office, filed 2026-09-09, 50 ft × 644,160 ft ≈ 122 mi, 96 ac recorded), is long-haul and has nothing tying it to a data center; not reviewed further.
+
+**Pipeline note.** `Case_Lands` was back up for this run, and `add_legal_land_desc.py` rebuilt five existing fallback shapes slightly differently (`AZAZ106760525`, `NVNV106699494`, `NVNV106714160`, `NVNV106836647`, `AZAZ106766456`). Four only split into more parts at the same area, but Meadowlark Data Center East (`NVNV106699494`, Closed) went from 5 parts to 29 and grew about 10% in area. Those five were restored to their committed geometry so this change adds only the two new cases; look at the Meadowlark East difference on the next refresh.
+
+**Mapped count: 37/44** (was 35/42), same 7 unmapped. Not deployed (`build_map_data.py --no-deploy`).
+
 ## Refresh, 2026-12-15
 
 Re-ran both search passes (same topic-keyword list and full §7 developer/watch list as 2026-12-08; 299 merged raw hits, all already logged in `candidates_raw.csv`) and re-queried all 42 tracked case numbers directly; all 42 still exist. Net result: **0 new cases, 0 status changes, 0 acreage changes, 0 date changes, 0 renames, 0 interest changes, 0 removals.** Every compared field matches the committed 2026-12-08 state.
