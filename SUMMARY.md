@@ -7,6 +7,18 @@ Source: BLM MLRS public ArcGIS REST service (`Land_Use_Authorizations/Rights_of_
 
 Combined: 137 raw hits, manually reviewed down to 36 confirmed + 3 flagged-ambiguous cases. Full raw list: `candidates_raw.csv`. Filtered list: `data_center_row_cases.csv`.
 
+## Added 2026-12-18: Red Chile Lateral to Project Jupiter (NM), as a mapped segment
+
+One case added at Aaron's direction: **AZAZ106764403**, "Desert Southwest Pipeline in AZ and NM", Transwestern Pipeline Co LLC, **Pending** 2025-12-01, Oil and Gas Pipelines / Interstate Energy Facilities, Arizona State Office, 12,445.53 ac. It is the BLM case for Transwestern's whole Desert Southwest Expansion (FERC CP27-34, pre-filing PF26-9). Only its Red Chile Lateral is tied to a data center, so only that piece is mapped.
+
+**The link.** Transwestern's FERC application (filed 2026-11-30) describes Red Chile as a 24-inch, 18.24-mile lateral that runs about 50 feet east of the Green Chile Lateral from lateral MP 2.5 and ends at a meter station next to Green Chile's. Resource Report 10 (items 10.40–10.41) says Red Chile's purpose is to diversify gas supply to "the end-use facility" Green Chile serves, from a different upstream system. 16.13 of its 18.24 miles cross BLM land at Las Cruces (RR1 land table); the rest are 1.03 mi state and 1.08 mi private.
+
+**How it is mapped.** New file `case_segments.json`; `build_map_data.py` draws a listed segment in place of the case's own geometry and leaves it out of the unmapped list. Shape: Green Chile's BLM footprint (`NMNM106782620`). BLM draws that footprint as quarter-quarter sections, and the FERC route sheets (App. 1B-2, Red Chile sheets 3–11) put Red Chile in the same sections, T25S–T28S R2E. Acreage: 97.8 ac, from 16.13 mi × 50-ft permanent easement. The popup shows the segment's state (NM), the case's filing state (AZ) and the whole-case acreage. The map's totals count 97.8 ac, not 12,446.
+
+**Caveats.** BLM's legal land description for this case still lists only Arizona lands, and its geometry covers Arizona only; the New Mexico lands may be added to this case or filed as a new Las Cruces case. On refresh, `add_geometry.py` will add the case's Arizona geometry to the geojson; `build_map_data.py` drops it from the map in favor of the segment. Tracked as supporting infrastructure, like Green Chile, and left out of `DC_APPLICATIONS_BY_STATE.md`.
+
+**Mapped count: 38/45** (was 37/44), same 7 unmapped. Not deployed (`build_map_data.py --no-deploy`).
+
 ## Added 2026-12-18: Green Chile pipeline to Project Jupiter (NM)
 
 Two cases added at Aaron's direction, found by checking an outside brief against MLRS. The cases are the BLM grant for Transwestern Pipeline's Green Chile natural gas lateral, which would supply Project Jupiter, the Oracle/OpenAI data center campus in Doña Ana County, NM. They are the dataset's first New Mexico cases. They are tracked as supporting infrastructure, like the Prometheus powerline and water pipeline, and are left out of `DC_APPLICATIONS_BY_STATE.md`.

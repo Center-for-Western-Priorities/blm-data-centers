@@ -1,0 +1,13 @@
+{
+  "AZAZ106764403": {
+    "segment_name": "Red Chile Lateral (New Mexico)",
+    "geo_state": "NM",
+    "acres": 97.8,
+    "geometry_from": "NMNM106782620",
+    "description": "The Red Chile Lateral, a 24-inch, 18.2-mile branch of Transwestern's Desert Southwest Expansion, would run about 50 feet east of the Green Chile pipeline to Project Jupiter and end at a meter station next to Green Chile's. Transwestern told FERC the two laterals serve the same end-use facility from different upstream supply systems. About 16.1 miles cross BLM land managed by the Las Cruces District Office.",
+    "method": "Shape is Green Chile's BLM footprint (case NMNM106782620), since the two lines run side by side across the same survey sections. Acreage is estimated from 16.13 BLM miles at the 50-foot permanent easement width. BLM's record for this case covers the whole 12,446-acre Desert Southwest project and so far lists only Arizona lands.",
+    "source_name": "Transwestern's FERC application, docket CP27-34 (Resource Reports 1 and 10)",
+    "source_url": "https://elibrary.ferc.gov/eLibrary/filelist?accession_num=20261130-5270",
+    "source_date": "2026-11-30"
+  }
+}

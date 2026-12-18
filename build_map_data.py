@@ -6,6 +6,9 @@ the result to site/index.html.
 Run order: add_geometry.py -> add_legal_land_desc.py ->
 restore_manual_geometry.py -> build_map_data.py
 
+Cases listed in case_segments.json are drawn as a hand-derived segment
+(shape and acreage) instead of their whole BLM case.
+
 Then deploys site/ to the linked Netlify site (production). Pass --no-deploy
 to skip that and only rebuild locally.
 """
@@ -19,8 +22,29 @@ import subprocess
 import sys
 
 G = json.load(open("data_center_row_cases.geojson"))
-mapped = {f["properties"]["case_number"] for f in G["features"]}
 cols = [c for c in G["features"][0]["properties"].keys()]
+by_case = {r["case_number"]: r for r in csv.DictReader(open("data_center_row_cases.csv"))}
+geom_by_case = {f["properties"]["case_number"]: f for f in G["features"]}
+# Mapped segments of larger cases (see case_segments.json): only the part of the
+# case tied to a data center is drawn, with a hand-derived shape and acreage.
+# The case's own BLM geometry, if any, is dropped from the map in its favor.
+segments = json.load(open("case_segments.json"))
+seg_features = []
+for case, s in segments.items():
+    assert case in by_case, case
+    src = geom_by_case[s["geometry_from"]]
+    props = {c: by_case[case].get(c, "") for c in cols}
+    props.update(
+        geo_state=s["geo_state"],
+        acres=str(s["acres"]),
+        centroid_lat=src["properties"]["centroid_lat"],
+        centroid_lon=src["properties"]["centroid_lon"],
+        segment={k: s[k] for k in ("segment_name", "description", "method", "source_name", "source_url", "source_date")}
+              | {"case_acres": by_case[case]["acres"], "case_state": by_case[case]["geo_state"]},
+    )
+    seg_features.append({"type": "Feature", "geometry": src["geometry"], "properties": props})
+G = dict(G, features=[f for f in G["features"] if f["properties"]["case_number"] not in segments] + seg_features)
+mapped = {f["properties"]["case_number"] for f in G["features"]}
 unmapped = [
     {c: r[c] for c in cols}
     for r in csv.DictReader(open("data_center_row_cases.csv"))
@@ -30,7 +54,6 @@ unmapped = [
 # estimated_locations.json). Kept out of the CSV/geojson so the pipeline
 # scripts can't wipe them and nothing downstream mistakes them for BLM data.
 est_src = json.load(open("estimated_locations.json"))
-by_case = {r["case_number"]: r for r in csv.DictReader(open("data_center_row_cases.csv"))}
 estimated = []
 for case, e in est_src.items():
     assert case in by_case and case not in mapped, case
@@ -53,7 +76,7 @@ open("map.html", "w").write(html)
 shutil.copyfile("map.html", "site/index.html")
 os.remove("blm-data-center-tracker.zip") if os.path.exists("blm-data-center-tracker.zip") else None
 subprocess.run(["zip", "-rq", "blm-data-center-tracker.zip", "site", "-x", "*.DS_Store"], check=True)
-print(f"map.html + site/index.html: {len(G['features'])} mapped, {len(unmapped)} unmapped ({len(estimated)} with estimated location)")
+print(f"map.html + site/index.html: {len(G['features'])} mapped ({len(seg_features)} as segments), {len(unmapped)} unmapped ({len(estimated)} with estimated location)")
 
 if "--no-deploy" in sys.argv:
     print("Skipping Netlify deploy (--no-deploy).")
